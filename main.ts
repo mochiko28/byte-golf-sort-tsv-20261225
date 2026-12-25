@@ -1,3 +1,3 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const path = process.env.MAKEFUN_INPUT_DIR || '/input';
-for (const file of readdirSync(path)) writeFileSync((process.env.MAKEFUN_OUTPUT_DIR || '/output') + '/' + file.slice(0, -2) + 'out', readFileSync(path + '/' + file, 'utf8').slice(0, -1).split('\n').map((line) => [line, line.split('\t')[1].replace(/\d+/g, (line) => line.padStart(100, 0))]).sort(([, a], [, b]) => a < b ?-1: +(a > b)).map((line) => line[0]).join('\n') + '\n');
+for (const file of readdirSync(path)) writeFileSync((process.env.MAKEFUN_OUTPUT_DIR || '/output') + '/' + file.slice(0, -2) + 'out', readFileSync(path + '/' + file, 'utf8').split('\n').slice(0, -1).map((line) =>[line, line.split('\t')[1].replace(/\d+/g, (line) => line.padStart(100, 0))]).sort(([, a], [, b]) => a< b?-1: +(a > b)).map((line) => line[0]).join('\n') + '\n');
